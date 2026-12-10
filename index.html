@@ -29,6 +29,19 @@
     #ledger { width: max-content; min-width: 1100px; }
     .ledger-scroll-hint { display: none; }
     #ledger-scroll:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+    .filter-popover { position: relative; flex: 0 0 auto; }
+    .filter-popover-trigger { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 36px; height: 36px; padding: 0 .6rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--sage-soft); color: var(--forest); cursor: pointer; list-style: none; }
+    .filter-popover-trigger::-webkit-details-marker { display: none; }
+    .filter-popover-trigger svg { width: 16px; height: 16px; flex: 0 0 16px; }
+    .filter-popover-trigger:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+    .filter-popover[open] > .filter-popover-trigger { background: var(--forest); border-color: var(--forest); color: #fff; }
+    .filter-popover-panel { position: absolute; top: calc(100% + .5rem); right: 0; z-index: 50; max-height: min(70vh, 560px); overflow-y: auto; }
+    .ledger-card-header { position: relative; z-index: 2; overflow: visible; }
+    .ledger-filter-panel { width: min(360px, calc(100vw - 24px)); }
+    .dashboard-customizer-panel { width: min(420px, calc(100vw - 24px)); }
+    .dashboard-customizer-panel label { margin-bottom: 0 !important; }
+    body.dark-mode .filter-popover-trigger { background: rgba(196,218,201,.09); border-color: rgba(196,218,201,.17); color: #dce8df; }
+    body.dark-mode .filter-popover[open] > .filter-popover-trigger { background: #355a43; border-color: rgba(196,218,201,.24); }
     th { text-transform: uppercase; letter-spacing: .06em; font-size: .63rem; font-weight: 600; color: #68756c; padding: .5rem .625rem !important; }
     td { padding: .45rem .625rem !important; font-size: .75rem; }
     tbody tr { transition: background-color .15s ease; border-bottom: 1px solid #f8fafc; }
@@ -189,7 +202,7 @@
     .panel > div:first-child h2 { color: var(--forest) !important; font-size: clamp(1.35rem, 2vw, 1.8rem); letter-spacing: -.045em; }
     .panel .card { border-radius: 17px; }
     .panel .card h3, .panel .card h4 { letter-spacing: -.015em; }
-    #panel-dashboard > div:nth-of-type(3) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    #panel-dashboard .dashboard-kpi-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
     #panel-dashboard [data-dashboard-widget="cash-inflow"] { grid-column: span 1 !important; }
     #panel-dashboard [data-dashboard-widget="budget-summary"] { grid-column: span 2 !important; }
     #panel-dashboard [data-dashboard-widget="cash-inflow"],
@@ -213,11 +226,11 @@
     body:not(.dark-mode) .home-intro h1 { color: #294b40 !important; }
     body:not(.dark-mode) .home-create-panel { box-shadow: 0 16px 40px rgba(41,75,64,.07); }
     body:not(.dark-mode) #project-list article.card:hover { border-color: #d2ddd2; border-top-color: var(--tan); transform: translateY(-4px); box-shadow: 0 18px 34px rgba(41,75,64,.09); }
-    body:not(.dark-mode) #panel-dashboard > div:nth-of-type(3) [data-dashboard-widget="cash-inflow"] { background: linear-gradient(135deg,#294b40,#3e6754) !important; border-color: #426854 !important; color: #fff !important; }
-    body:not(.dark-mode) #panel-dashboard > div:nth-of-type(3) [data-dashboard-widget="cash-inflow"] .text-white { color: #fff !important; }
-    body:not(.dark-mode) #panel-dashboard > div:nth-of-type(3) [data-dashboard-widget="cash-inflow"] .text-emerald-100 { color: #d7e6db !important; }
-    body:not(.dark-mode) #panel-dashboard > div:nth-of-type(3) [data-dashboard-widget="budget-summary"] { background: linear-gradient(125deg,#f3f6f1,#e8eee8) !important; border-color: #dce5dc !important; }
-    body:not(.dark-mode) #panel-dashboard > div:nth-of-type(3) [data-dashboard-widget="budget-summary"] #kpi-actual { color: var(--forest) !important; }
+    body:not(.dark-mode) #panel-dashboard .dashboard-kpi-grid [data-dashboard-widget="cash-inflow"] { background: linear-gradient(135deg,#294b40,#3e6754) !important; border-color: #426854 !important; color: #fff !important; }
+    body:not(.dark-mode) #panel-dashboard .dashboard-kpi-grid [data-dashboard-widget="cash-inflow"] .text-white { color: #fff !important; }
+    body:not(.dark-mode) #panel-dashboard .dashboard-kpi-grid [data-dashboard-widget="cash-inflow"] .text-emerald-100 { color: #d7e6db !important; }
+    body:not(.dark-mode) #panel-dashboard .dashboard-kpi-grid [data-dashboard-widget="budget-summary"] { background: linear-gradient(125deg,#f3f6f1,#e8eee8) !important; border-color: #dce5dc !important; }
+    body:not(.dark-mode) #panel-dashboard .dashboard-kpi-grid [data-dashboard-widget="budget-summary"] #kpi-actual { color: var(--forest) !important; }
 
     body.dark-mode { color: #e7eee9 !important; background: radial-gradient(ellipse at 10% 0%, rgba(61,101,78,.28), transparent 36%), radial-gradient(ellipse at 88% 16%, rgba(135,104,69,.12), transparent 31%), #101713 !important; }
     body.dark-mode .app-topbar { background: rgba(17,26,22,.82) !important; border-color: rgba(199,219,203,.13) !important; box-shadow: 0 12px 36px rgba(0,0,0,.2); backdrop-filter: blur(18px); }
@@ -277,7 +290,7 @@
     @media (max-width: 960px) {
       #project-workspace:not(.hidden) { grid-template-columns: 184px minmax(0, 1fr); gap: 16px; }
       .project-nav-rail { padding-inline: 9px; }
-      #panel-dashboard > div:nth-of-type(3) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      #panel-dashboard .dashboard-kpi-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
       #panel-dashboard [data-dashboard-widget="budget-summary"] { grid-column: span 2 !important; }
     }
     @media (max-width: 680px) {
@@ -302,7 +315,7 @@
       #active-project-name { font-size: 1rem; max-width: 100%; }
       .mobile-current-tab-name { display: block; margin-top: 3px; color: #74867a; font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
       #sync-status { max-width: 100%; text-align: left; padding-left: 2px; }
-      #panel-dashboard > div:nth-of-type(3) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      #panel-dashboard .dashboard-kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
       #panel-dashboard [data-dashboard-widget="cash-inflow"] { grid-column: span 1 !important; }
       #panel-dashboard [data-dashboard-widget="budget-summary"] { grid-column: span 2 !important; }
       #panel-dashboard [data-dashboard-widget="secondary-kpis"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -312,6 +325,10 @@
       #panel-ledger .ledger-scroll-hint { display: block; margin: 0 10px 7px; color: #6a7d70; font-size: .65rem; }
       #panel-ledger .card { min-width: 0; }
       #ledger-scroll { margin: 0 8px 8px; width: calc(100% - 16px); }
+      .ledger-filter-panel { width: min(340px, calc(100vw - 28px)); }
+      .ledger-filter-panel .grid-cols-3 { grid-template-columns: 1fr; }
+      .dashboard-customizer-panel { width: min(360px, calc(100vw - 28px)); }
+      .dashboard-customizer-trigger .filter-trigger-label { display: none; }
       #expense-form-card { padding: .75rem !important; }
       #expense-form > * + * { margin-top: .45rem !important; }
       #expense-form > .grid { gap: .45rem; }
@@ -473,29 +490,52 @@
     </section>
 
     <section id="panel-ledger" class="panel hidden" style="display:none;">
-      <div class="flex items-center justify-between mb-3"><h2 class="text-base sm:text-lg font-bold text-slate-800">Master Ledger & Record Filters</h2></div>
-      <div class="card bg-slate-50 border-dashed border border-slate-300 shadow-none mb-3.5">
-        <h3 class="text-xs font-bold text-slate-700 mb-2 uppercase tracking-wide">Search & Filter Records</h3>
-        <div class="grid grid-cols-1 gap-2">
-          <input id="searchText" type="text" placeholder="Search description, vendor, invoice..." class="w-full bg-white" />
-          <div class="grid grid-cols-3 gap-1.5"><select id="filterCategory" class="bg-white"></select><select id="filterStatus" class="bg-white"><option value="">All Statuses</option><option>Paid</option><option>Partial</option><option>Pending</option></select><select id="filterMode" class="bg-white"><option value="">All Modes</option><option>UPI</option><option>Cash</option><option>Bank Transfer</option><option>Cheque</option></select></div>
-          <div class="flex gap-2 pt-0.5"><button id="applyFilters" class="px-3 py-1 rounded-md bg-slate-700 hover:bg-slate-800 text-white font-medium text-xs transition-colors" type="button">Apply Filters</button><button id="clearFilters" class="px-3 py-1 rounded-md bg-white border border-slate-300 hover:bg-slate-100 font-medium text-xs transition-colors" type="button">Clear</button></div>
-        </div>
-      </div>
+      <div class="flex items-center justify-between mb-3"><h2 class="text-base sm:text-lg font-bold text-slate-800">Master Ledger</h2></div>
       <div class="card p-0 border-0 shadow-sm">
-        <div class="p-3 border-b border-slate-100 flex items-center justify-between gap-2"><h3 class="text-sm font-bold text-slate-800">Transactions</h3><div class="text-[0.68rem] bg-teal-50 text-teal-700 px-2 py-0.5 rounded-full font-semibold">Total: <span id="tx-count">0</span></div></div>
+        <div class="ledger-card-header p-3 border-b border-slate-100 flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-800">Transactions</h3>
+          <div class="flex items-center gap-2">
+            <div class="text-[0.68rem] bg-teal-50 text-teal-700 px-2 py-0.5 rounded-full font-semibold">Total: <span id="tx-count">0</span></div>
+            <details id="ledger-filter-popover" class="filter-popover">
+              <summary class="filter-popover-trigger" aria-label="Open expense filters" title="Expense filters">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6.3 7.1v5.1l-3.4 1.8v-6.9L4 5Z"/></svg>
+                <span class="sr-only">Expense filters</span>
+              </summary>
+              <div class="card filter-popover-panel ledger-filter-panel">
+                <h4 class="text-xs font-bold text-slate-700 mb-2 uppercase tracking-wide">Search &amp; Filter Records</h4>
+                <div class="grid grid-cols-1 gap-2">
+                  <input id="searchText" type="text" aria-label="Search description, vendor, or invoice" placeholder="Search description, vendor, invoice..." class="w-full bg-white" />
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <select id="filterCategory" aria-label="Filter by category" class="bg-white"></select>
+                    <select id="filterStatus" aria-label="Filter by status" class="bg-white"><option value="">All Statuses</option><option>Paid</option><option>Partial</option><option>Pending</option></select>
+                    <select id="filterMode" aria-label="Filter by payment mode" class="bg-white"><option value="">All Modes</option><option>UPI</option><option>Cash</option><option>Bank Transfer</option><option>Cheque</option></select>
+                  </div>
+                  <div class="flex gap-2 pt-0.5"><button id="applyFilters" class="px-3 py-1 rounded-md bg-slate-700 hover:bg-slate-800 text-white font-medium text-xs transition-colors" type="button">Apply Filters</button><button id="clearFilters" class="px-3 py-1 rounded-md bg-white border border-slate-300 hover:bg-slate-100 font-medium text-xs transition-colors" type="button">Clear</button></div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
         <p id="ledger-scroll-hint" class="ledger-scroll-hint">Swipe left or right to view all columns</p>
         <div id="ledger-scroll" class="table-wrap" role="region" aria-label="Master ledger transactions; scroll horizontally to view all details" tabindex="0"><table id="ledger" class="min-w-full text-left w-full whitespace-nowrap"><thead class="bg-slate-50"><tr><th class="cursor-pointer hover:bg-slate-100" data-sort="date">Date</th><th class="cursor-pointer hover:bg-slate-100" data-sort="description">Description</th><th class="cursor-pointer hover:bg-slate-100" data-sort="category">Category</th><th class="cursor-pointer hover:bg-slate-100" data-sort="subCategory">Sub-Cat</th><th class="cursor-pointer hover:bg-slate-100" data-sort="vendor">Vendor</th><th class="cursor-pointer hover:bg-slate-100" data-sort="estimated">Est. (INR)</th><th class="cursor-pointer hover:bg-slate-100" data-sort="actual">Act. (INR)</th><th class="cursor-pointer hover:bg-slate-100" data-sort="units">Units</th><th class="cursor-pointer hover:bg-slate-100" data-sort="perUnitCost">Per Unit</th><th class="cursor-pointer hover:bg-slate-100" data-sort="variance">Variance</th><th class="cursor-pointer hover:bg-slate-100" data-sort="paymentMode">Mode</th><th class="cursor-pointer hover:bg-slate-100" data-sort="status">Status</th><th>GST Invoice</th><th>Image</th><th>Actions</th></tr></thead><tbody id="ledger-body"></tbody></table></div>
       </div>
     </section>
 
     <section id="panel-dashboard" class="panel hidden" style="display:none;">
-      <div class="flex items-center justify-between mb-3"><h2 class="text-base sm:text-lg font-bold text-slate-800">Project Dashboard</h2></div>
-      <div class="card mb-3.5 bg-slate-50 border-dashed shadow-none">
-        <div class="flex items-center justify-between gap-2 mb-2"><h3 class="text-xs font-bold text-slate-700 uppercase tracking-wide">Customize Dashboard</h3><button id="reset-dashboard-prefs" type="button" class="px-2 py-1 rounded bg-white border border-slate-300 text-[0.7rem] hover:bg-slate-100">Reset</button></div>
-        <div id="dashboard-customizer" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-[0.72rem]"></div>
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base sm:text-lg font-bold text-slate-800">Project Dashboard</h2>
+        <details id="dashboard-customizer-menu" class="filter-popover dashboard-customizer-popover">
+          <summary class="filter-popover-trigger dashboard-customizer-trigger" aria-label="Customize dashboard widgets" title="Customize dashboard widgets">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            <span class="filter-trigger-label">Widgets</span>
+          </summary>
+          <div class="card filter-popover-panel dashboard-customizer-panel">
+            <div class="flex items-center justify-between gap-2 mb-2"><h3 class="text-xs font-bold text-slate-700 uppercase tracking-wide">Show / hide dashboard sections</h3><button id="reset-dashboard-prefs" type="button" class="px-2 py-1 rounded bg-white border border-slate-300 text-[0.7rem] hover:bg-slate-100">Reset</button></div>
+            <div id="dashboard-customizer" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-[0.72rem]"></div>
+          </div>
+        </details>
       </div>
-      <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
+      <div class="dashboard-kpi-grid grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
         <div data-dashboard-widget="cash-inflow" class="card flex flex-col justify-center p-3 bg-gradient-to-br from-emerald-600 to-teal-700 text-white border-0 shadow-sm col-span-2 sm:col-span-1"><h4 class="font-medium text-emerald-100 text-[0.7rem] mb-1 uppercase tracking-wide">Total Cash Inflow</h4><div class="text-lg sm:text-2xl font-bold tracking-tight text-white" id="kpi-cash-inflow">INR 0</div><div class="text-[0.625rem] text-emerald-100 mt-1 flex items-center justify-between"><span>From Client Receipts</span><span id="kpi-net-balance" class="font-semibold"></span></div></div>
         <div data-dashboard-widget="budget-summary" class="card col-span-2 bg-gradient-to-br from-slate-800 to-slate-900 text-white border-0 shadow-sm p-3"><h4 class="font-medium text-slate-300 text-[0.7rem] mb-2 uppercase tracking-wide">Est. Budget vs. Actual Spend</h4><div class="flex items-center justify-between gap-2"><div><div class="text-lg sm:text-2xl font-bold text-white tracking-tight" id="kpi-estimated">INR 0</div><div class="text-[0.625rem] text-slate-400 uppercase font-medium">Estimated</div></div><div class="text-slate-600 text-xl font-light">|</div><div><div class="text-lg sm:text-2xl font-bold text-teal-400 tracking-tight" id="kpi-actual">INR 0</div><div class="text-[0.625rem] text-slate-400 uppercase font-medium">Actual Spent</div></div></div><div class="mt-2 pt-2 border-t border-white/10"><div id="kpi-variance" class="text-xs font-semibold"></div></div></div>
         <div data-dashboard-widget="realized-spend" class="card flex flex-col justify-center p-3"><h4 class="font-semibold text-slate-500 text-[0.65rem] mb-0.5 uppercase tracking-wide">Realized Spend</h4><div class="text-base sm:text-xl font-bold text-slate-800" id="kpi-spent">INR 0</div><div class="text-[0.625rem] text-slate-400 font-medium">Total paid out</div></div>
