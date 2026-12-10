@@ -1392,16 +1392,22 @@
     const totalWithInvoice = expenses.filter(e => e.gstInvoice && e.gstInvoice.trim() !== '').length;
     if ($('kpi-invoice-rate')) $('kpi-invoice-rate').textContent = (expenses.length ? Math.round(totalWithInvoice / expenses.length * 100) : 0) + '%';
 
-    const statutoryKeys = ['BBMP Plan Sanction', 'BESCOM Deposit', 'BWSSB Deposit', 'Structural Engineer Fees'];
-    const structuralKeys = ['M-Sand', 'P-Sand', 'Cement', 'TMT Bars', 'Bricks/Blocks', 'Foundation Excavation'];
-    const finishingKeys = ['Flooring (Tiles)', 'Granite', 'Teak Wood Frames', 'Painting', 'Modular Kitchen', 'Sanitary Ware'];
+    const subCategoriesFor = categoryName => categories.find(category => category.name === categoryName)?.subs || [];
+    const statutoryKeys = subCategoriesFor('Pre-Construction');
+    const structuralKeys = subCategoriesFor('Structural');
+    const finishingKeys = Array.from(new Set([
+      ...subCategoriesFor('Finishing'),
+      ...subCategoriesFor('Interior Material')
+    ]));
     const dataFor = keys => keys.map(k => expenses.filter(e => e.subCategory === k).reduce((s, e) => s + Number(e.actual || 0), 0));
-    const dailyWage = expenses.filter(e => e.subCategory === 'Daily Wage Coolie').reduce((s, e) => s + Number(e.actual || 0), 0);
-    const maistry = expenses.filter(e => e.subCategory === 'Maistry Payments').reduce((s, e) => s + Number(e.actual || 0), 0);
-    const contractor = expenses.filter(e => e.subCategory === 'Contractor Milestone' || e.subCategory === 'Foundation Excavation').reduce((s, e) => s + Number(e.actual || 0), 0);
+    const laborKeys = subCategoriesFor('Labor');
+    const laborValues = laborKeys.map(k => expenses.filter(e => e.subCategory === k).reduce((s, e) => s + Number(e.actual || 0), 0));
     const vendorMap = {}; expenses.forEach(e => { const v = e.vendor || 'Unknown'; vendorMap[v] = (vendorMap[v] || 0) + Number(e.actual || 0); });
     const vendorList = Object.entries(vendorMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
-    const materialSubs = ['M-Sand', 'P-Sand', 'Cement', 'TMT Bars', 'Bricks/Blocks'];
+    const materialSubs = Array.from(new Set([
+      ...subCategoriesFor('Structural'),
+      ...subCategoriesFor('Interior Material')
+    ])).filter(key => key && !['Foundation Excavation'].includes(key));
     const matEst = materialSubs.map(k => expenses.filter(e => e.subCategory === k).reduce((s, e) => s + Number(e.estimated || 0), 0));
     const matAct = materialSubs.map(k => expenses.filter(e => e.subCategory === k).reduce((s, e) => s + Number(e.actual || 0), 0));
     const modeLabels = ['UPI', 'Cash', 'Bank Transfer', 'Cheque'];
@@ -1419,7 +1425,7 @@
       chartStatutory = upsertChart(chartStatutory, 'chart-statutory', { type: 'bar', data: { labels: statutoryKeys, datasets: [{ label: 'Statutory Costs', data: dataFor(statutoryKeys), backgroundColor: '#0d9488', borderRadius: 3 }] }, options: defaultChartOpts });
       chartStructural = upsertChart(chartStructural, 'chart-structural', { type: 'bar', data: { labels: structuralKeys, datasets: [{ label: 'Structural Spend', data: dataFor(structuralKeys), backgroundColor: '#14b8a6', borderRadius: 3 }] }, options: defaultChartOpts });
       chartFinishing = upsertChart(chartFinishing, 'chart-finishing', { type: 'doughnut', data: { labels: finishingKeys, datasets: [{ data: dataFor(finishingKeys), backgroundColor: ['#0d9488', '#14b8a6', '#5eead4', '#f97316', '#818cf8', '#f472b6'], borderWidth: 0 }] }, options: { ...defaultChartOpts, cutout: '60%' } });
-      chartLabor = upsertChart(chartLabor, 'chart-labor', { type: 'pie', data: { labels: ['Daily Wage', 'Maistry', 'Contractor'], datasets: [{ data: [dailyWage, maistry, contractor], backgroundColor: ['#14b8a6', '#818cf8', '#f97316'], borderWidth: 0 }] }, options: defaultChartOpts });
+      chartLabor = upsertChart(chartLabor, 'chart-labor', { type: 'pie', data: { labels: laborKeys, datasets: [{ data: laborValues, backgroundColor: ['#14b8a6', '#818cf8', '#f97316', '#f472b6', '#5eead4'], borderWidth: 0 }] }, options: defaultChartOpts });
       chartVendors = upsertChart(chartVendors, 'chart-vendors', { type: 'bar', data: { labels: vendorList.map(v => v[0]), datasets: [{ label: 'Spend', data: vendorList.map(v => v[1]), backgroundColor: '#818cf8', borderRadius: 3 }] }, options: { ...defaultChartOpts, indexAxis: 'y' } });
       chartMaterialVariance = upsertChart(chartMaterialVariance, 'chart-material-variance', { type: 'bar', data: { labels: materialSubs, datasets: [{ label: 'Est.', data: matEst, backgroundColor: '#cbd5e1', borderRadius: 3 }, { label: 'Act.', data: matAct, backgroundColor: '#14b8a6', borderRadius: 3 }] }, options: defaultChartOpts });
       chartPaymentMode = upsertChart(chartPaymentMode, 'chart-payment-mode', { type: 'pie', data: { labels: modeLabels, datasets: [{ data: modeValues, backgroundColor: ['#14b8a6', '#f97316', '#818cf8', '#cbd5e1'], borderWidth: 0 }] }, options: defaultChartOpts });
