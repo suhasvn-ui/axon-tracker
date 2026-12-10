@@ -125,17 +125,189 @@
       body:not(.dark-mode) #project-context { align-items: flex-start; }
       body:not(.dark-mode) #sync-status { flex-basis: 100%; }
     }
+
+    .app-main { max-width: 1580px; padding: 28px clamp(16px, 3.2vw, 48px) 48px; }
+    .topbar-inner { max-width: 1580px; min-height: 60px; }
+    .eyebrow, .rail-section-label { font-size: .62rem; font-weight: 700; letter-spacing: .16em; }
+    .home-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(360px, .9fr); gap: 20px; align-items: stretch; }
+    .home-intro { position: relative; isolation: isolate; overflow: hidden; min-height: 270px; padding: clamp(28px, 5vw, 62px); display: flex; flex-direction: column; justify-content: center; border: 1px solid #e1e8df; border-radius: 24px; background: linear-gradient(125deg, #edf2eb 0%, #f5f4ed 55%, #f1e8dc 100%); }
+    .home-intro::after { content: ""; position: absolute; z-index: -1; width: 280px; height: 280px; right: -56px; bottom: -132px; border: 1px solid rgba(107,146,125,.2); border-radius: 50%; box-shadow: 0 0 0 24px rgba(107,146,125,.045), 0 0 0 52px rgba(107,146,125,.035); }
+    .home-intro .eyebrow, .home-create-panel .eyebrow, .project-list-heading .eyebrow { color: #74867a; }
+    .home-intro h1 { margin-top: 16px; font-size: clamp(2.5rem, 5.2vw, 4.7rem); line-height: .98; letter-spacing: -.075em; color: var(--forest); }
+    .home-intro h1 span { color: var(--sage); }
+    .home-intro > p { max-width: 390px; margin-top: 18px; font-size: .95rem; line-height: 1.7; color: #5d6d62; }
+    .home-intro-note { display: flex; align-items: center; gap: 9px; margin-top: 28px; color: #53675a; font-size: .72rem; font-weight: 600; }
+    .home-note-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sage); box-shadow: 0 0 0 4px rgba(107,146,125,.13); }
+    .home-create-panel { align-self: stretch; display: flex; flex-direction: column; justify-content: center; padding: clamp(22px, 3vw, 36px) !important; border-radius: 24px; }
+    .home-create-panel h2 { margin-top: 10px; font-size: 1.45rem; letter-spacing: -.04em; }
+    .home-create-form { align-items: stretch; }
+    .home-create-form input { min-height: 46px; }
+    .home-create-form button { min-height: 46px; white-space: nowrap; border-radius: 10px; }
+    .project-list-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin: 34px 0 14px; }
+    .project-list-heading h2 { margin-top: 5px; letter-spacing: -.04em; }
+    #project-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+    #project-list article.card { position: relative; display: grid !important; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; gap: 6px 12px; min-height: 132px; padding: 22px 22px 20px !important; border-radius: 18px; border: 1px solid var(--line); border-top: 3px solid var(--sage); box-shadow: 0 8px 26px rgba(32,42,36,.045); }
+    #project-list article.card::before { content: "PROJECT WORKSPACE"; align-self: end; color: #7a8b7f; font-size: .59rem; letter-spacing: .14em; font-weight: 700; }
+    #project-list article.card h2 { grid-column: 1; grid-row: 2; font-size: 1rem; letter-spacing: -.025em; }
+    #project-list article.card button { grid-column: 2; grid-row: 1 / span 2; min-width: 78px; padding: 10px 14px; border-radius: 10px; }
+    .project-shell { gap: 24px; align-items: start; }
+    #project-workspace:not(.hidden) { display: grid; grid-template-columns: 224px minmax(0, 1fr); }
+    .project-nav-rail { position: sticky; top: 82px; display: flex; flex-direction: column; min-height: min(720px, calc(100vh - 108px)); padding: 18px 13px 14px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,254,250,.92); box-shadow: 0 12px 32px rgba(32,42,36,.055); }
+    .rail-section-label { padding: 8px 11px 14px; color: #829087; }
+    #main-nav.project-nav-list.hidden { display: none !important; }
+    #main-nav.project-nav-list.flex { display: flex !important; }
+    .project-nav-list { flex-direction: column; gap: 5px; }
+    .project-nav-list .nav-btn { width: 100%; min-height: 43px; justify-content: flex-start; gap: 11px; padding: 8px 10px; text-align: left; color: #5d6c62; font-size: .76rem; font-weight: 600; border-radius: 11px; }
+    .project-nav-list .nav-glyph { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; flex: 0 0 25px; border-radius: 8px; color: #7a8d7e; background: #edf1eb; font-size: .57rem; font-weight: 700; letter-spacing: .02em; }
+    .project-nav-list .tab-active { color: #fff !important; background: linear-gradient(135deg, #365d4d, #294b40) !important; box-shadow: 0 6px 14px rgba(41,75,64,.18); }
+    .project-nav-list .tab-active .nav-glyph { color: #f3f5ef; background: rgba(255,255,255,.16); }
+    .project-nav-list .nav-btn:hover:not(.tab-active) { color: var(--forest); background: #eef2ec; }
+    .rail-footer { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 15px 9px 5px; color: #7b887e; font-size: .62rem; line-height: 1.5; letter-spacing: .02em; }
+    .rail-footer-mark { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 9px; color: var(--forest); background: #e7eee7; font-weight: 800; }
+    .project-content { min-width: 0; }
+    .project-context.hidden { display: none !important; }
+    .project-context.flex { display: flex !important; }
+    .project-context { min-height: 68px; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 22px; padding: 10px 4px 16px; border-bottom: 1px solid rgba(41,75,64,.12); }
+    .project-context-left { display: flex; align-items: center; gap: 15px; min-width: 0; }
+    #back-to-projects { min-height: 38px; border-radius: 10px !important; }
+    #active-project-name { display: block; max-width: min(52vw, 620px); margin-top: 3px; line-height: 1.2; color: var(--forest) !important; }
+    #sync-status { max-width: min(45%, 420px); text-align: right; line-height: 1.5; }
+    .panel > div:first-child:not(.card) { margin-bottom: 18px; }
+    .panel > div:first-child h2 { color: var(--forest) !important; font-size: clamp(1.35rem, 2vw, 1.8rem); letter-spacing: -.045em; }
+    .panel .card { border-radius: 17px; }
+    .panel .card h3, .panel .card h4 { letter-spacing: -.015em; }
+    #panel-dashboard > div:nth-of-type(3) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    #panel-dashboard [data-dashboard-widget="cash-inflow"] { grid-column: span 1 !important; }
+    #panel-dashboard [data-dashboard-widget="budget-summary"] { grid-column: span 2 !important; }
+    #panel-dashboard [data-dashboard-widget="cash-inflow"],
+    #panel-dashboard [data-dashboard-widget="budget-summary"] { min-height: 122px; border-radius: 17px; padding: 18px !important; }
+    #panel-dashboard [data-dashboard-widget="secondary-kpis"] { gap: 10px; margin-top: 12px; }
+    #panel-dashboard [data-dashboard-widget="secondary-kpis"] .card { min-height: 76px; border-radius: 14px; }
+    #panel-dashboard [data-dashboard-widget="charts"] { gap: 14px; margin-top: 16px; }
+    .table-wrap { border-radius: 13px; }
+    table { border-collapse: separate; border-spacing: 0; }
+    thead th { position: sticky; top: 0; z-index: 1; background: #f1f4ef; color: #65756a; white-space: nowrap; }
+    tbody tr { border-bottom-color: #edf0ea; }
+    tbody td { color: #3d4b41; }
+    input, select, textarea { min-height: 38px; border-color: #dce3da; border-radius: 9px !important; }
+    button:not(.nav-btn) { transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease; }
+    button:not(.nav-btn):active { transform: translateY(1px); }
+    .variance-positive, .variance-negative { border-radius: 999px; padding: .18rem .55rem; }
+
+    body:not(.dark-mode) { background-image: radial-gradient(ellipse at 12% 0%, rgba(199,167,126,.13), transparent 34%), radial-gradient(ellipse at 92% 18%, rgba(107,146,125,.09), transparent 31%); }
+    body:not(.dark-mode) .app-topbar { background: rgba(255,254,250,.88) !important; border-color: rgba(41,75,64,.1) !important; backdrop-filter: blur(18px); }
+    body:not(.dark-mode) .brand-mark { background-image: linear-gradient(145deg, #84a88f, #294b40) !important; border-radius: 11px !important; }
+    body:not(.dark-mode) .home-intro h1 { color: #294b40 !important; }
+    body:not(.dark-mode) .home-create-panel { box-shadow: 0 16px 40px rgba(41,75,64,.07); }
+    body:not(.dark-mode) #project-list article.card:hover { border-color: #d2ddd2; border-top-color: var(--tan); transform: translateY(-4px); box-shadow: 0 18px 34px rgba(41,75,64,.09); }
+    body:not(.dark-mode) #panel-dashboard > div:nth-of-type(3) [data-dashboard-widget="cash-inflow"] { background: linear-gradient(135deg,#294b40,#3e6754) !important; border-color: #426854 !important; color: #fff !important; }
+    body:not(.dark-mode) #panel-dashboard > div:nth-of-type(3) [data-dashboard-widget="cash-inflow"] .text-white { color: #fff !important; }
+    body:not(.dark-mode) #panel-dashboard > div:nth-of-type(3) [data-dashboard-widget="cash-inflow"] .text-emerald-100 { color: #d7e6db !important; }
+    body:not(.dark-mode) #panel-dashboard > div:nth-of-type(3) [data-dashboard-widget="budget-summary"] { background: linear-gradient(125deg,#f3f6f1,#e8eee8) !important; border-color: #dce5dc !important; }
+    body:not(.dark-mode) #panel-dashboard > div:nth-of-type(3) [data-dashboard-widget="budget-summary"] #kpi-actual { color: var(--forest) !important; }
+
+    body.dark-mode { color: #e7eee9 !important; background: radial-gradient(ellipse at 10% 0%, rgba(61,101,78,.28), transparent 36%), radial-gradient(ellipse at 88% 16%, rgba(135,104,69,.12), transparent 31%), #101713 !important; }
+    body.dark-mode .app-topbar { background: rgba(17,26,22,.82) !important; border-color: rgba(199,219,203,.13) !important; box-shadow: 0 12px 36px rgba(0,0,0,.2); backdrop-filter: blur(18px); }
+    body.dark-mode .brand-mark { background-image: linear-gradient(145deg,#8eaf98,#315743) !important; }
+    body.dark-mode .project-nav-rail,
+    body.dark-mode .project-context,
+    body.dark-mode .card { background: rgba(25,36,30,.76) !important; border-color: rgba(196,218,201,.13) !important; box-shadow: 0 16px 42px rgba(0,0,0,.19), inset 0 1px 0 rgba(255,255,255,.035); }
+    body.dark-mode .project-nav-rail { background: linear-gradient(165deg,rgba(35,51,42,.86),rgba(22,32,27,.78)) !important; }
+    body.dark-mode .project-context { border: 1px solid rgba(196,218,201,.14); border-radius: 16px; padding: 12px 15px; }
+    body.dark-mode .rail-section-label, body.dark-mode .eyebrow { color: #9eb4a3; }
+    body.dark-mode .rail-footer { color: #a4b3a8; }
+    body.dark-mode .rail-footer-mark, body.dark-mode .project-nav-list .nav-glyph { color: #c9d9cc; background: rgba(190,216,197,.1); }
+    body.dark-mode .project-nav-list .nav-btn { color: #c2cec5; }
+    body.dark-mode .project-nav-list .nav-btn:hover:not(.tab-active) { background: rgba(172,205,181,.09); color: #f0f5f0; }
+    body.dark-mode .project-nav-list .tab-active { background: linear-gradient(135deg,#365c47,#294b40) !important; box-shadow: 0 7px 18px rgba(0,0,0,.24), 0 0 0 1px rgba(170,207,181,.13); }
+    body.dark-mode #active-project-name, body.dark-mode .panel > div:first-child h2 { color: #e7eee9 !important; }
+    body.dark-mode #projects-home h1, body.dark-mode .home-intro h1 { color: #e5eee7 !important; }
+    body.dark-mode #projects-home p, body.dark-mode .home-intro > p { color: #b2c0b6 !important; }
+    body.dark-mode .home-intro { background: linear-gradient(125deg,rgba(42,64,50,.72),rgba(33,43,35,.76) 58%,rgba(62,52,40,.64)); border-color: rgba(205,223,208,.16); box-shadow: 0 22px 50px rgba(0,0,0,.19), inset 0 1px 0 rgba(255,255,255,.08); }
+    body.dark-mode .home-intro-note { color: #ccd9ce; }
+    body.dark-mode .home-create-panel { background: rgba(25,36,30,.82) !important; }
+    body.dark-mode .project-list-heading .eyebrow, body.dark-mode .project-list-heading h2 { color: #e2ebe4 !important; }
+    body.dark-mode #project-list article.card { background: linear-gradient(145deg,rgba(34,48,39,.84),rgba(24,35,29,.82)) !important; border-top-color: #779a7f !important; }
+    body.dark-mode #project-list article.card::before { color: #a3b5a7; }
+    body.dark-mode #project-list article.card h2 { color: #edf3ee !important; }
+    body.dark-mode #panel-dashboard [data-dashboard-widget="cash-inflow"] { background: linear-gradient(135deg,rgba(45,82,59,.91),rgba(31,60,44,.84)) !important; border-color: rgba(158,199,168,.23) !important; }
+    body.dark-mode #panel-dashboard [data-dashboard-widget="budget-summary"] { background: linear-gradient(130deg,rgba(43,54,46,.86),rgba(31,41,34,.78)) !important; border-color: rgba(194,216,199,.15) !important; }
+    body.dark-mode .table-wrap { border-color: rgba(196,218,201,.14); background: rgba(12,19,15,.24); }
+    body.dark-mode thead th { background: rgba(35,49,40,.98) !important; color: #b5c6b8 !important; }
+    body.dark-mode tbody td { color: #d8e2da; }
+    body.dark-mode tbody tr:hover { background: rgba(130,166,139,.11) !important; }
+    body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background: rgba(16,25,20,.78) !important; border-color: rgba(190,213,196,.2) !important; color: #e6eee8 !important; }
+    body.dark-mode input:focus, body.dark-mode select:focus, body.dark-mode textarea:focus { border-color: #82a68a !important; box-shadow: 0 0 0 3px rgba(115,159,126,.19); }
+    body.dark-mode .bg-slate-50 { background: rgba(37,51,42,.72) !important; }
+    body.dark-mode .bg-slate-100 { background: rgba(51,68,56,.82) !important; }
+    body.dark-mode .text-slate-800, body.dark-mode .text-slate-700, body.dark-mode .text-slate-600 { color: #dce6de !important; }
+    body.dark-mode .text-slate-500, body.dark-mode .text-slate-400 { color: #a9b9ad !important; }
+    body.dark-mode .border-slate-100, body.dark-mode .border-slate-200, body.dark-mode .border-slate-300 { border-color: rgba(196,218,201,.15) !important; }
+    body.dark-mode .bg-teal-600, body.dark-mode .bg-teal-700, body.dark-mode .bg-indigo-600 { background-color: #3d6850 !important; }
+    body.dark-mode .workbook-editor th { background: rgba(42,58,47,.95) !important; color: #dce7de !important; }
+    body.dark-mode .workbook-editor tr:nth-child(even) { background: rgba(19,29,23,.82) !important; }
+    body.dark-mode #note-content { background: rgba(16,25,20,.82) !important; color: #e6eee8 !important; }
+    body.dark-mode #theme-toggle, body.dark-mode #btn-sync { background: linear-gradient(135deg,#527963,#315440) !important; border: 1px solid rgba(192,219,198,.17); box-shadow: 0 6px 16px rgba(0,0,0,.19); }
+    body.dark-mode #btn-export, body.dark-mode #btn-export-csv, body.dark-mode #btn-import, body.dark-mode #back-to-projects { background: rgba(202,221,207,.08) !important; color: #e4ece6 !important; border: 1px solid rgba(196,218,201,.16); }
+    body.dark-mode .home-intro::after { border-color: rgba(156,197,164,.18); box-shadow: 0 0 0 24px rgba(156,197,164,.045),0 0 0 52px rgba(156,197,164,.025); }
+    @supports (backdrop-filter: blur(1px)) {
+      body.dark-mode .project-nav-rail,
+      body.dark-mode .project-context,
+      body.dark-mode .card,
+      body.dark-mode .app-topbar { backdrop-filter: blur(22px) saturate(125%); -webkit-backdrop-filter: blur(22px) saturate(125%); }
+    }
+    @supports not (backdrop-filter: blur(1px)) {
+      body.dark-mode .project-nav-rail,
+      body.dark-mode .project-context,
+      body.dark-mode .card { background-color: #1b2921 !important; }
+    }
+    @media (max-width: 960px) {
+      #project-workspace:not(.hidden) { grid-template-columns: 184px minmax(0, 1fr); gap: 16px; }
+      .project-nav-rail { padding-inline: 9px; }
+      #panel-dashboard > div:nth-of-type(3) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      #panel-dashboard [data-dashboard-widget="budget-summary"] { grid-column: span 2 !important; }
+    }
+    @media (max-width: 680px) {
+      .app-main { padding: 18px 14px 32px; }
+      .home-hero { grid-template-columns: minmax(0,1fr); gap: 12px; }
+      .home-intro { min-height: 250px; padding: 28px 24px; border-radius: 19px; }
+      .home-intro h1 { font-size: clamp(2.6rem, 12vw, 4rem); }
+      .home-create-panel { border-radius: 19px; padding: 23px !important; }
+      .project-list-heading { align-items: start; margin-top: 27px; }
+      .project-list-heading > span { max-width: 130px; text-align: right; }
+      #project-workspace:not(.hidden) { display: flex; flex-direction: column; gap: 14px; }
+      .project-nav-rail { position: static; width: 100%; min-height: auto; padding: 7px; border-radius: 15px; }
+      .rail-section-label, .rail-footer { display: none; }
+      #main-nav.project-nav-list { flex-direction: row; overflow-x: auto; gap: 5px; padding-bottom: 1px; }
+      .project-nav-list .nav-btn { width: auto; min-width: max-content; min-height: 39px; padding: 6px 9px; gap: 6px; font-size: .66rem; }
+      .project-nav-list .nav-glyph { width: 22px; height: 22px; flex-basis: 22px; }
+      .project-context { min-height: 0; flex-wrap: wrap; margin-bottom: 18px; padding: 4px 2px 13px; }
+      .project-context-left { gap: 10px; }
+      #active-project-name { font-size: 1rem; max-width: 65vw; }
+      #sync-status { max-width: 100%; text-align: left; padding-left: 2px; }
+      #panel-dashboard > div:nth-of-type(3) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      #panel-dashboard [data-dashboard-widget="cash-inflow"] { grid-column: span 1 !important; }
+      #panel-dashboard [data-dashboard-widget="budget-summary"] { grid-column: span 2 !important; }
+      #panel-dashboard [data-dashboard-widget="secondary-kpis"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      #panel-dashboard [data-dashboard-widget="charts"] { grid-template-columns: minmax(0,1fr); }
+      #panel-dashboard [data-dashboard-widget="charts"] > .card { grid-column: auto !important; }
+      #panel-ledger .grid-cols-3 { grid-template-columns: 1fr; }
+      #panel-ledger .card.overflow-hidden { margin-inline: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
-  <header class="bg-slate-900 text-slate-100 shadow sticky top-0 z-50 border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-2.5 py-1.5 flex flex-col gap-1.5">
+  <header class="app-topbar bg-slate-900 text-slate-100 shadow sticky top-0 z-50 border-b border-slate-800">
+    <div class="topbar-inner w-full mx-auto px-3 sm:px-5 py-2 flex flex-col gap-1.5">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div class="flex items-center gap-2">
-          <div class="w-6 h-6 rounded-md bg-gradient-to-tr from-teal-400 to-teal-600 flex items-center justify-center text-xs font-bold text-white shadow-sm">Ax</div>
+          <div class="brand-mark w-8 h-8 rounded-xl bg-gradient-to-tr from-teal-400 to-teal-600 flex items-center justify-center text-xs font-bold text-white shadow-sm">Ax</div>
           <div>
-            <div class="text-xs font-bold tracking-tight text-white leading-none">Axon Builds</div>
-            <div class="text-[0.6rem] text-slate-400 leading-none mt-0.5">Construction, Task & Workbook Tracker</div>
+            <div class="text-sm font-bold tracking-tight text-white leading-none">Axon Builds</div>
+            <div class="text-[0.62rem] text-slate-400 leading-none mt-1">PROJECT CONTROL STUDIO</div>
           </div>
         </div>
         <div class="flex items-center gap-1.5 text-[0.7rem] flex-wrap">
@@ -149,41 +321,56 @@
           </div>
         </div>
       </div>
-      <div id="project-context" class="hidden items-center justify-between gap-2 flex-wrap">
-        <div class="flex items-center gap-2 min-w-0">
-          <button id="back-to-projects" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[0.7rem] font-medium" type="button">← Projects</button>
-          <span id="active-project-name" class="text-sm font-semibold text-white truncate"></span>
-        </div>
-        <span id="sync-status" class="text-[0.65rem] text-slate-300" role="status" aria-live="polite">Checking cloud sync…</span>
-      </div>
-      <nav id="main-nav" class="hidden items-center gap-1 overflow-x-auto pb-0.5 pt-0.5" aria-label="Main navigation">
-        <button class="nav-btn tab-active" data-tab="transactions" type="button">Expense Form</button>
-        <button class="nav-btn" data-tab="ledger" type="button">Master Ledger & Filters</button>
-        <button class="nav-btn" data-tab="dashboard" type="button">Dashboard KPIs</button>
-        <button class="nav-btn" data-tab="cashflow" type="button">Cashflow & Allocations</button>
-        <button class="nav-btn" data-tab="gantt" type="button">Task Tracker (Gantt)</button>
-        <button class="nav-btn" data-tab="workbook" type="button">Workbook & Notes</button>
-      </nav>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto p-2.5 sm:p-4 md:p-5 overflow-x-hidden">
+  <main class="app-main flex-1 w-full mx-auto p-2.5 sm:p-4 md:p-5 overflow-x-hidden">
     <section id="projects-home" class="space-y-4">
-      <div>
-        <h1 class="text-xl sm:text-2xl font-bold text-slate-800">Your projects</h1>
-        <p class="mt-1 text-sm text-slate-500">Choose a project to manage its expenses, cashflow, tasks, and workbook.</p>
+      <div class="home-hero">
+        <div class="home-intro">
+          <div class="eyebrow">AXON CONSTRUCTION CONTROL</div>
+          <h1 class="text-3xl sm:text-4xl font-bold text-slate-800">Every project,<br /><span>in focus.</span></h1>
+          <p class="mt-2 text-sm text-slate-500">A considered workspace for project costs, cashflow and delivery.</p>
+          <div class="home-intro-note"><span class="home-note-dot"></span> One clear view from first cost to final finish</div>
+        </div>
+        <div class="card home-create-panel">
+          <div class="eyebrow">GET STARTED</div>
+          <h2 class="text-lg font-bold text-slate-800 mb-1">Create a project</h2>
+          <p class="text-xs text-slate-500 mb-4">Set up a dedicated workspace for your next build.</p>
+          <form id="create-project-form" class="home-create-form flex flex-col sm:flex-row gap-2">
+            <input id="new-project-name" type="text" maxlength="80" class="w-full" placeholder="Give your project a name" required />
+            <button type="submit" class="px-3.5 py-1.5 rounded-md bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs">Create workspace <span aria-hidden="true">↗</span></button>
+          </form>
+          <p id="project-list-status" class="mt-3 text-xs text-slate-500" role="status" aria-live="polite"></p>
+        </div>
       </div>
-      <div class="card">
-        <h2 class="text-sm font-bold text-slate-800 mb-2">Create a project</h2>
-        <form id="create-project-form" class="flex flex-col sm:flex-row gap-2">
-          <input id="new-project-name" type="text" maxlength="80" class="w-full sm:max-w-md" placeholder="Project name" required />
-          <button type="submit" class="px-3.5 py-1.5 rounded-md bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs">Create project</button>
-        </form>
-        <p id="project-list-status" class="mt-2 text-xs text-slate-500" role="status" aria-live="polite"></p>
+      <div class="project-list-heading">
+        <div><div class="eyebrow">YOUR WORKSPACE</div><h2 class="text-xl font-bold text-slate-800">Projects</h2></div>
+        <span class="text-xs text-slate-500">Choose a project to continue</span>
       </div>
       <div id="project-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3" aria-live="polite"></div>
     </section>
-    <div id="project-workspace" class="hidden">
+    <div id="project-workspace" class="hidden project-shell">
+      <aside id="project-nav-rail" class="project-nav-rail" aria-label="Project workspace navigation">
+        <div class="rail-section-label">PROJECT MENU</div>
+        <nav id="main-nav" class="hidden project-nav-list" aria-label="Main navigation">
+          <button class="nav-btn tab-active" data-tab="transactions" type="button"><span class="nav-glyph" aria-hidden="true">01</span><span>Expenses</span></button>
+          <button class="nav-btn" data-tab="ledger" type="button"><span class="nav-glyph" aria-hidden="true">02</span><span>Master ledger</span></button>
+          <button class="nav-btn" data-tab="dashboard" type="button"><span class="nav-glyph" aria-hidden="true">03</span><span>Dashboard</span></button>
+          <button class="nav-btn" data-tab="cashflow" type="button"><span class="nav-glyph" aria-hidden="true">04</span><span>Cashflow</span></button>
+          <button class="nav-btn" data-tab="gantt" type="button"><span class="nav-glyph" aria-hidden="true">05</span><span>Task tracker</span></button>
+          <button class="nav-btn" data-tab="workbook" type="button"><span class="nav-glyph" aria-hidden="true">06</span><span>Workbook</span></button>
+        </nav>
+        <div class="rail-footer"><span class="rail-footer-mark">A</span><span>Axon<br />Project space</span></div>
+      </aside>
+      <div id="project-content" class="project-content">
+        <div id="project-context" class="hidden project-context">
+          <div class="project-context-left">
+            <button id="back-to-projects" class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-[0.7rem] font-medium" type="button"><span aria-hidden="true">←</span> All projects</button>
+            <div><div class="eyebrow">ACTIVE WORKSPACE</div><span id="active-project-name" class="text-lg font-bold text-slate-800 truncate"></span></div>
+          </div>
+          <span id="sync-status" class="text-[0.65rem] text-slate-300" role="status" aria-live="polite">Checking cloud sync…</span>
+        </div>
     <section id="panel-transactions" class="panel">
       <div class="flex items-center justify-between mb-3"><h2 class="text-base sm:text-lg font-bold text-slate-800">Expense & Schedule Setup</h2></div>
       <div class="grid xl:grid-cols-2 gap-3.5 sm:gap-5">
@@ -412,6 +599,7 @@
         </div>
       </div>
     </section>
+    </div>
     </div>
   </main>
 
@@ -1480,7 +1668,9 @@
     const burnBars = $('burn-bars');
     if (burnBars) { burnBars.innerHTML = ''; categories.forEach(c => { const est = expenses.filter(e => e.category === c.name).reduce((s, e) => s + Number(e.estimated || 0), 0); const act = expenses.filter(e => e.category === c.name).reduce((s, e) => s + Number(e.actual || 0), 0); const pct = est ? Math.min(100, act / est * 100) : 0; const wrapper = document.createElement('div'); wrapper.innerHTML = `<div class="flex justify-between text-[0.68rem] font-medium text-slate-700 mb-0.5"><div>${escapeHtml(c.name)}</div><div>${formatINR(act)} / ${formatINR(est)}</div></div><div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div style="width:${pct}%; background:linear-gradient(90deg,var(--teal-1),var(--teal-2)); height:100%"></div></div>`; burnBars.appendChild(wrapper); }); }
 
-    const defaultChartOpts = { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { boxWidth: 10, font: { size: 10 } } } } };
+    const chartTextColor = document.body.classList.contains('dark-mode') ? '#b9c9bd' : '#68756c';
+    const chartGridColor = document.body.classList.contains('dark-mode') ? 'rgba(190,213,196,.12)' : 'rgba(68,85,72,.12)';
+    const defaultChartOpts = { responsive: true, maintainAspectRatio: false, color: chartTextColor, plugins: { legend: { labels: { color: chartTextColor, boxWidth: 10, font: { size: 10 } } } }, scales: { x: { ticks: { color: chartTextColor }, grid: { color: chartGridColor } }, y: { ticks: { color: chartTextColor }, grid: { color: chartGridColor } } } };
     function upsertChart(ref, ctxId, cfg) { const el = $(ctxId); if (!el) return null; const ctx = el.getContext('2d'); if (ref && ref.destroy) ref.destroy(); return new Chart(ctx, cfg); }
     if (!window.Chart) return;
     try {
