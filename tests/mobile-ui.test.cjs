@@ -69,3 +69,29 @@ test('Axon Projects name and Northstar tagline are consistent in the interface',
   assert.match(html, /<div class="text-\[0\.62rem\] text-slate-400 leading-none mt-1">Quality is our Northstar<\/div>/);
   assert.doesNotMatch(html, /Axon Builds|Axon Constructions|AXON CONSTRUCTION CONTROL|PROJECT CONTROL STUDIO/);
 });
+
+test('master ledger filters remain available in a compact accessible funnel popover', () => {
+  const popover = html.match(/<details id="ledger-filter-popover"[\s\S]*?<\/details>/)?.[0];
+  assert.ok(popover, 'ledger filter popover should exist');
+  assert.match(popover, /aria-label="Open expense filters"/);
+  for (const id of ['searchText', 'filterCategory', 'filterStatus', 'filterMode', 'applyFilters', 'clearFilters']) {
+    assert.match(popover, new RegExp(`id="${id}"`));
+  }
+  assert.match(popover, /aria-label="Filter by category"/);
+  assert.match(html, /\.ledger-filter-panel\s*\{\s*width:\s*min\(360px,\s*calc\(100vw - 24px\)\);/);
+  assert.ok(html.includes("$('applyFilters')?.addEventListener('click', renderLedger);"));
+  assert.ok(html.includes("$('searchText')?.addEventListener('input', renderLedger);"));
+  assert.ok(html.includes("$('clearFilters')?.addEventListener('click', () => { $('searchText').value = ''; $('filterCategory').value = ''; $('filterStatus').value = ''; $('filterMode').value = ''; renderLedger(); });"));
+});
+
+test('dashboard KPI visibility controls stay compact and preserve preference handling', () => {
+  const popover = html.match(/<details id="dashboard-customizer-menu"[\s\S]*?<\/details>/)?.[0];
+  assert.ok(popover, 'dashboard customizer popover should exist');
+  assert.match(popover, /aria-label="Customize dashboard widgets"/);
+  assert.match(popover, /id="dashboard-customizer"/);
+  assert.match(popover, /id="reset-dashboard-prefs"/);
+  assert.match(html, /dashboardPrefs\[key\] = checkbox\.checked/);
+  assert.match(html, /dashboardPrefs\[key\] !== false/);
+  assert.match(html, /class="dashboard-kpi-grid grid/);
+  assert.match(html, /\.dashboard-customizer-panel\s*\{\s*width:\s*min\(420px,\s*calc\(100vw - 24px\)\);/);
+});
